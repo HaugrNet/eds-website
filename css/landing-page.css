@@ -1,3 +1,4 @@
+
 /*!
  * Start Bootstrap - Landing Page Bootstrap Theme (http://startbootstrap.com)
  * Code licensed under the Apache License v2.0.
@@ -22,39 +23,75 @@ h6 {
     font-weight: 700;
 }
 
-#docs {
+.module {
     font-size: 18px;
     font-weight: 400;
-    padding: 50px 0;
 }
 .lead {
     font-size: 18px;
     font-weight: 400;
 }
 
+#docs {
+    padding: 50px 0;
+}
+
 .intro-header {
     padding-top: 50px; /* If you're making other pages, make sure there is 50px of padding to make sure the navbar doesn't overlap content! */
     padding-bottom: 50px;
     text-align: center;
-    color: #f8f8f8;
-    background: url(../img/intro-bg.jpg) no-repeat center center;
+    color: #333;
+    min-height: 500px;
+}
+.intro-header .img {
+    margin-bottom: 0px;
+    opacity: 0.1;
+    color: #fff;
+    background: #000 url(../img/cloud.png) top center no-repeat;
+    width: 100%;
+    min-height: 500px;
     background-size: cover;
+    overflow: hidden;
+    position:absolute;
+    top:0px;
+    left:0;
+    z-index:1;
+}
+.intro-header .container {
+    position: relative;
+    z-index: 2;
 }
 
+.align-right { text-align:right !important; }
 .intro-message {
+    text-align: center;
     position: relative;
-    padding-top: 20%;
-    padding-bottom: 20%;
+    padding-top: 5em;
+    padding-bottom: 2em;
 }
+.intro-message .byline {  margin-top:1em; }
 
 .intro-message > h1 {
     margin: 0;
     text-shadow: 2px 2px 3px rgba(0,0,0,0.6);
     font-size: 5em;
 }
+.intro-message > h2 {
+    margin: 0;
+    font-style: italic;
+    padding-top: 1em;
+    text-shadow: 2px 2px 3px rgba(0,0,0,0.6);
+    font-size: 2.5em;
+}
+.intro-message > h3 {
+    margin: 0;
+    padding-top: 1em;
+    text-shadow: 2px 2px 3px rgba(0,0,0,0.6);
+}
 
 .intro-divider {
-    width: 400px;
+    text-align:left;
+    width: 450px;
     border-top: 1px solid #f8f8f8;
     border-bottom: 1px solid rgba(0,0,0,0.2);
 }

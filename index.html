@@ -1,5 +1,370 @@
----
-layout: default
-title: CWS
-subTitle: Cryptographic Web Store
----
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="EDS saves your data encrypted, so only those who should have access to it, can access it.">
+    <meta name="author" content="Kim N. Jensen">
+    <title>EDS - PGP for Clouds</title>
+
+    <!-- Bootstrap Core CSS -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="/css/landing-page.css" rel="stylesheet">
+
+    <!-- Custom Fonts -->
+    <link href="/font-awesome-4.1.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-default navbar-fixed-top" role="navigation">
+    <div class="container">
+        <div class="navbar-header page-scroll">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand page-scroll" href="#home">EDS - PGP for Clouds</a>
+        </div>
+
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+            <ul class="nav navbar-nav navbar-right">
+                <li><a class="page-scroll" href="#about">About</a></li>
+                <li><a class="page-scroll" href="#features">Features</a></li>
+                <li><a class="page-scroll" href="#docs">Documentation</a></li>
+                <li><a class="page-scroll" href="#security">Security</a></li>
+                <li><a class="page-scroll" href="#download">Download</a></li>
+                <li><a class="page-scroll" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section id="home">
+    <div class="intro-header">
+        <div class="img"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="intro-message">
+                        <h1>EDS</h1>
+                        <h2>PGP for Clouds</h2>
+                        <h3 class="byline">Data Protection &amp; Privacy is a right, not a privilege</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="container content-section text-center lead">
+    <div class="row">
+        <div class="col-lg-8 col-lg-offset-2">
+            <br/><br/>
+            <h2>About EDS</h2>
+            <br/>
+            <p>EDS - Encrypted Data Share - gives you an <strong>easy</strong> way to share <strong>any data safely encrypted</strong>.</p>
+            <p>Data is <strong>always stored encrypted</strong> with <strong>as little metadata as possible</strong>.</p>
+            <p>Support for &quot;<strong>Circles of Trust</strong>&quot; allows sharing encrypted data within a select group.</p>
+            <br/>
+
+            <ul class="list-inline intro-social-buttons">
+                <li><a href="https://twitter.com/HaugrNet" class="btn btn-default btn-lg"><i class="fa fa-twitter fa-fw"></i><span class="network-name">twitter</span></a></li>
+                <li><a href="https://github.com/HaugrNet/cws" class="btn btn-default btn-lg"><i class="fa fa-github fa-fw"></i><span class="network-name">github</span></a></li>
+                <li><a href="#download" class="btn btn-default btn-lg"><i class="fa fa-download fa-fw"></i>Download</a></li>
+            </ul>
+
+            <h2>
+                <a href="https://circleci.com/gh/HaugrNet/eds" rel="nofollow"><img src="https://circleci.com/gh/HaugrNet/eds.svg?style=shield" alt="CircleCI" style="max-width:100%;"></a>
+		<a href="https://scan.coverity.com/projects/haugrnet-eds" rel="nofollow"><img src="https://scan.coverity.com/projects/28136/badge.svg" alt="Coverity" style="max-width:100%;"></a>
+                <a href="https://sonarcloud.io/dashboard?id=net.haugr:eds" rel="nofollow"><img src="https://sonarcloud.io/api/project_badges/measure?project=net.haugr:eds&metric=alert_status" alt="SonarCloud" style="max-width:100%;"></a>
+                <a href="https://sonarcloud.io/component_measures?metric=coverage&id=net.haugr%3Aeds" rel="nofollow"><img src="https://sonarcloud.io/api/project_badges/measure?project=net.haugr:eds&metric=coverage" alt="Coverage" atyle="max-width:100%"></a>
+                <a href="http://www.apache.org/licenses/LICENSE-2.0" rel="nofollow"><img src="https://img.shields.io/badge/license-Apache+License+2.0-blue.svg" alt="Software License" style="max-width:100%;"></a>
+            </h2>
+        </div>
+    </div>
+</section>
+
+<section id="features">
+    <div class="content-section-a">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5 col-sm-6">
+                    <hr class="section-heading-spacer">
+                    <div class="clearfix"></div>
+                    <h2 class="section-heading">Security Features</h2>
+                    <div class="lead">
+                        <p>EDS is written a as a pure Java / Jakarta EE backend solution. It is thus
+                        relying on very solid and proven Java Server components, which is frequently
+                        seeing security updates. By not relying on anything else, the security
+                        problems have been minimized.</p>
+
+                        <p>All data stored in EDS is encrypted using a combination of a MasterKey and a
+                        CircleKey. Both of these are AES based Symmetric keys, and CircleKeys are
+                        protected using a RSA based Asymmetric key. The entire setup is build around the
+                        notion that control of keys and data belongs to the owners.</p>
+
+                        <p>This also means that EDS is the perfect companion for anyone requiring a secure
+                        storage to be GDPR compliant.</p>
+                    </div>
+                </div>
+                <div class="col-lg-5 col-lg-offset-2 col-sm-6"><img class="img-responsive" src="img/javadog.png" alt=""></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section-b">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5 col-lg-offset-1 col-sm-push-6  col-sm-6">
+                    <hr class="section-heading-spacer">
+                    <div class="clearfix"></div>
+                    <h2 class="section-heading">Rock Solid Backend Service</h2>
+                    <div class="lead">
+                        <p>EDS, is designed as a standalone component, which runs in any Jakarta EE based
+                        container. It is not relying on any third-party dependencies and via the REST based
+                        Web Services, it is possible to embed EDS into other systems as a Microservice or
+                        use it as a backend component for other applications, websites, or mobile apps.</p>
+
+                        <p>Since EDS is build around Jakarta EE and thus relies on JPA (Java Persistence API)
+                        for database communication, any RDBMS will work. For the cryptographic operations,
+                        JCE (Java Cryptography Extension) is used, so problems or errors in this will be
+                        corrected by the Java system.</p>
+                    </div>
+                </div>
+                <div class="col-lg-5 col-sm-pull-6 col-sm-6"><img class="img-responsive" src="img/anvil.png" alt=""></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section-a">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5 col-sm-6">
+                    <hr class="section-heading-spacer">
+                    <div class="clearfix"></div>
+                    <h2 class="section-heading">Circles of Trust</h2>
+                    <div class="lead">
+                        <p>EDS is based on a the following use cases:</p>
+
+                        <p><b>Use Case 1:</b> <i>Two or more parties wishes to securely share data.</i></p>
+
+                        <p><b>Use Case 2:</b> <i>A Web shop needs a secure way to store customer data, so
+                        only the relevant parties can access it.</i></p>
+
+                        <p>Introducing "<b><i>Circles of Trust</i></b>", a simple concept, build
+                        around the same principles as PGP (Pretty Good Privacy). Any member can create a
+                        Circle, and add other members to it. EDS will then create a CircleKey, which is
+                        used to encrypt and decrypt all the data, which the members wishes to exchange.</p>
+                    </div>
+                </div>
+                <div class="col-lg-5 col-lg-offset-2 col-sm-6"><img class="img-responsive" src="img/circle.png" alt=""></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section-b">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5 col-lg-offset-1 col-sm-push-6  col-sm-6">
+                    <hr class="section-heading-spacer">
+                    <div class="clearfix"></div>
+                    <h2 class="section-heading">Presentations</h2>
+                    <div class="lead"><p>YouTube presentation from <a href="https://www.bsidesmunich.org/talks/06-02_CWS-Cryptographic-Web-Store/">BSides Munich 2018.</a></p>
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/LWvgRRxWZic" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen=""></iframe>
+                    </div>
+                </div>
+                <div class="col-lg-5 col-sm-pull-6  col-sm-6"> <img class="img-responsive" src="img/feather.png" alt=""></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="docs" class="module content-section-a">
+    <div class="">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2>Documentation</h2>
+                    <p>For installation instructions, see the <a href="https://github.com/HaugrNet/eds">Readme file
+                    provided along the EDS sources on github.</a></p>
+
+                    <p>For developers, there is a full <a target="_blank" href="/apidocs/index.html">documentation of
+                    the API</a> available.</p>
+                    <br><br>
+
+                    <h3>Who is this for</h3>
+                    <p>EDS was created initially, as a way to add an extra
+                    security layer into existing web-based applications. It uses
+                    JCE, Java Cryptography Extension, for all cryptographic
+                    operations, meaning that it will work independently of what
+                    is offered by Hosting or Cloud Providers.</p>
+
+                    <p>If you are using a Hosting or Cloud Provider for your
+                    Web-based Application, EDS may improve your security. Even
+                    if you aren't using a Hosting or Cloud Provider, EDS may
+                    still improve the data stored, by adding an additional
+                    encryption layer. This way, if your server is compromised
+                    your data may still be secure.</p>
+
+                    <h3>Disclaimer</h3>
+                    <p>The old paper <a href="https://www.ece.cmu.edu/~ganger/712.fall02/papers/p761-thompson.pdf">Reflections
+                        on trusting trust</a> shows that perfect security is an
+                        illusion. For any system running, there is simply too many
+                        aspects to consider. From flaws in servers, missing security
+                        patches, undisclosed bugs - or flaws and bugs in your own
+                        Application.</p>
+
+                    <p>Generally, there are 3 areas where the security will come
+                        up short:</p>
+                    <ul>
+                        <li><b>Hosting or Cloud Provider</b><br/>
+                            <i>If the Provider is not taking their customers data
+                            security seriously, either by not patching their
+                            software or protecting their services using firewalls.
+                            Then, EDS cannot give you a guarantee that your data is
+                            secure. As EDS requires that the underlying software to
+                            run Java &amp; Java EE must be properly updated.</i>
+                        </li>
+                        <li><b>Network Communication</b><br/>
+                            <i>Today, SSL should be standard for <b>all</b>
+                            Web-based communication, regardless if it is dynamic or
+                            static web-sited or it is internal communication between
+                            service layers. If just one part of the entire system
+                            has been compromised, all parts may be compromised by
+                            insecure communications. SSL should therefore be applied
+                            in all layers, and the setup should be made as secure as
+                            possible by limiting or removing protocols and increase
+                            key strength. See <a href="https://www.ssllabs.com/ssltest/">SSL Labs</a>
+                            for testing and hints - to start, you can use <a href="https://letsencrypt.org/">Let'sEncrypt</a>
+                            to get free SSL Certificates.</i>
+                        </li>
+                        <li><b>Data Processing</b><br/>
+                            <i>When handling a request, EDS requires that the Data
+                            and Keys are available in the memory and CPU of the
+                            server - although the time of most requests can be
+                            measured in milliseconds, it may be possible for someone
+                            skilled enough to extract the information using memory
+                            dumps.</i>
+                        </li>
+                    </ul>
+
+                    <p>Of the above mentioned shortcomings, the first two will
+                    be the easiest to compromise, and also the easiest to add
+                    processes to prevent. Meaning, that the last one may both
+                    sound and appear as the worst. However, if this is something
+                    that is of concern, you may reconsider using a Provider for
+                    your Application, as nothing will be able to give you the
+                    level of trust you requires except hosting the servers
+                    yourself. And even if you host the servers yourself, EDS may
+                    still give you an additional security layer as your stored
+                    data is encrypted so even if someone compromises your
+                    system, the data and keys should still be secure, as it is
+                    stored encrypted.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="security" class="module">
+    <div class="content-section-a">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2>Security</h2>
+                    <br/>
+                    <p>Security is one of the most important aspects of EDS, and
+                    although extensive efforts has been made to remove all
+                    problems, security issues may still sneak in. If you have
+                    discovered a security issue, please send an e-mail to the
+                    the core developers. JavaDog.io uses ProtonMail for all
+                    e-mail communication, and their support for PGP is limited,
+                    so please use this
+                    <a href="https://haugr.net/downloads/publickey.asc">key</a>
+                    to send us an e-mail at <b>eds at haugr.net</b>, with an
+                    OpenPGP encrypted message inline, with as many details as
+                    possible.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="download" class="container content-section text-center lead">
+    <div class="row">
+        <div class="col-lg-8 col-lg-offset-2">
+            <br/><br/>
+            <h2>Download EDS 1.2.0</h2>
+            <br/>
+            <p>Latest stable version of EDS.</p>
+
+            <p>Tests has been performed using <strong>WildFly 23</strong>,<br>
+            with <strong>Java 17+</strong> as Runtime Environments,<br>
+            and <strong>PostgreSQL</strong> as RDBMS</p>
+
+            <p><a href="https://github.com/HaugrNet/eds/blob/master/README.md">Release Notes</a>
+            | <a href="https://github.com/HaugrNet/eds/blob/master/LICENSE">Apache 2.0 License</a></p>
+
+            <p><a href="https://haugr.net/downloads/cws-1.2.0.tgz" class="btn btn-default btn-lg"><i class="fa fa-download fa-fw"></i> Download EDS 1.2</a></p>
+            <br/>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="banner">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2>Keep in Touch:</h2>
+                </div>
+                <div class="col-lg-6">
+                    <ul class="list-inline banner-social-buttons">
+                        <li><a href="https://twitter.com/HaugrNet" class="btn btn-default btn-lg"><i class="fa fa-twitter fa-fw"></i> <span class="network-name">twitter</span></a></li>
+                        <li><a href="https://github.com/HaugrNet/cws" class="btn btn-default btn-lg"><i class="fa fa-github fa-fw"></i> <span class="network-name">github</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                <ul class="list-inline">
+                    <li><a href="#home">Home</a></li>
+                    <li class="footer-menu-divider">&sdot;</li>
+                    <li><a href="#about">About</a></li>
+                    <li class="footer-menu-divider">&sdot;</li>
+                    <li><a href="#features">Features</a></li>
+                    <li class="footer-menu-divider">&sdot;</li>
+                    <li><a href="#docs">Documentation</a></li>
+                    <li class="footer-menu-divider">&sdot;</li>
+                    <li><a href="#security">Security</a></li>
+                    <li class="footer-menu-divider">&sdot;</li>
+                    <li><a href="#download">Download</a></li>
+                    <li class="footer-menu-divider">&sdot;</li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <p class="copyright text-muted small">Copyright &copy; 2016-2024 Kim N. Jensen. All Rights Reserved.</p>
+            </div>
+            <div class="col-md-4">Credits: Kim N. Jensen</div>
+        </div>
+    </div>
+</footer>
+
+<script src="/js/jquery-1.11.0.js"></script>
+<script src="/js/jquery.easing.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+<script src="/js/landing-page.js"></script>
+
+</body>
+</html>
