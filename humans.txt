@@ -1,0 +1,8 @@
+/* humans.txt — the people behind haugr.net */
+
+Team: Kim N. Jensen — keeper of the hill
+Site: hand-built, plain HTML + one CSS, no trackers, no CDN, no phone-home
+Fonts: Fraunces & Inter (OFL), self-hosted from this hill
+Concept: haugr, the signal hill — every group raises its own hill
+Source: https://github.com/HaugrNet/eds-website
+Contact: eds@haugr.net (OpenPGP welcome)

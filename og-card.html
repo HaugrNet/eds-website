@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<style>
+/* The fonts of the site, so the card renders the same on a machine which does not have them installed */
+@font-face { font-family: Fraunces; font-weight: 500 700; src: url("/fonts/fraunces-latin.woff2") format("woff2"); }
+@font-face { font-family: Inter; font-weight: 400; src: url("/fonts/inter-400.woff2") format("woff2"); }
+/* 1200x630 social card, rendered once to og-image.png: the night artwork,
+   darkened from the left, with the name over the aurora */
+body { margin:0; width:1200px; height:630px; position:relative; overflow:hidden;
+  background:#1E2124 url("/art/binary-fires-aurora.webp") center 35% / 1200px auto no-repeat;
+  color:#F3F0E8; font-family:Inter,system-ui,sans-serif; }
+body::before { content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg, rgb(8 10 14 / .59), rgb(8 10 14 / .35)); }
+.text { position:absolute; left:470px; top:80px; }
+h1 { font-family:Fraunces,Georgia,serif; font-size:120px; margin:0; letter-spacing:-.01em; line-height:1.2; }
+.gold { color:#D9A24A; }
+p { font-size:30px; line-height:1.45; color:#CFC9BB; margin:20px 0 0; }
+p b { font-weight:400; color:#F3F0E8; }
+</style>
+</head>
+<body><div class="text">
+  <h1>EDS<span class="gold">.</span></h1>
+  <p><b>The server stores what it cannot read without you.</b><br>
+     No central provider — a landscape of hills.</p>
+</div></body>
+</html>

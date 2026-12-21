@@ -1,0 +1,179 @@
+/* haugr.net — the new site.
+   One file, no framework, no third-party requests.
+   Palette and tokens from the Rune brand (accessories/brand/rune). */
+
+@font-face {
+  font-family: Fraunces; font-weight: 500 700; font-style: normal; font-display: swap;
+  src: url("/fonts/fraunces-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: Inter; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("/fonts/inter-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: Inter; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("/fonts/inter-600.woff2") format("woff2");
+}
+
+:root {
+  /* Rune tokens, night */
+  --granite: #1E2124; --slate: #3A3F44; --stone: #5C6166;
+  --bone: #F3F0E8;    --ochre: #A63F24; --gold: #D9A24A;
+  --bg: var(--granite); --border: #4A5056;
+  --ink: #CFC9BB; --ink-strong: var(--bone);
+  --text: var(--bone); --muted: #B9BDC1; --accent: #EC9473;
+  --on-accent: var(--granite);
+  /* the night artwork, dimmed so the page can ride on it */
+  --dim: rgb(8 10 14 / .5);
+  --font-display: Fraunces, Georgia, serif;
+  --font-body: Inter, system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65;
+}
+/* the artwork: pinned to the viewport, dimmed a touch, the page scrolls over it */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background:
+    linear-gradient(var(--dim), var(--dim)),
+    url("/art/binary-fires-aurora.webp") center / cover no-repeat;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---- navigation ---- */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: .9rem 1.5rem;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.25rem;
+  color: var(--text); letter-spacing: .02em;
+}
+.brand:hover { color: var(--accent); text-decoration: none; }
+.nav nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 1.1rem; }
+.nav nav a { color: var(--muted); font-size: .95rem; }
+.nav nav a:hover { color: var(--text); text-decoration: none; }
+
+/* ---- layout ---- */
+main > section {
+  max-width: 46rem; margin: 0 auto;
+  padding: 5.5rem 1.5rem;
+}
+/* one divider length everywhere, whatever the section width */
+main > section + section { position: relative; }
+main > section + section::before, footer::before {
+  content: ""; position: absolute; top: 0; left: 50%;
+  width: min(calc(100% - 3rem), 46rem); transform: translateX(-50%);
+  border-top: 1px solid var(--border);
+}
+
+h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em; }
+h2 { font-size: 1.7rem; margin-bottom: 1.25rem; }
+p + p { margin-top: 1rem; }
+.strong { font-weight: 600; }
+.fine { font-size: .9rem; color: var(--muted); }
+
+/* ---- the drawings: every scene is an alpha mask, painted by CSS ---- */
+.scene { position: relative; margin: 0 auto 2.5rem; max-width: 40rem; aspect-ratio: 2 / 1; }
+.scene:has(.body) { aspect-ratio: 1 / 1; max-width: 28rem; }
+.mask {
+  position: absolute; inset: 0;
+  background: var(--ink);
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+}
+/* used by the 404 page */
+.mask.body     { -webkit-mask-image: var(--body); mask-image: var(--body); }
+.mask.ghost    { background: color-mix(in srgb, var(--ink) 45%, var(--bg));
+                 -webkit-mask-image: url("/art/fourth-ghost.svg");   mask-image: url("/art/fourth-ghost.svg"); }
+
+/* the backdrop is the night artwork: the hero text stays light over it */
+main > section.hero {
+  position: relative;
+  max-width: none; width: 100%;
+  min-height: 100svh;
+  display: grid; align-content: center; justify-items: center;
+  text-align: center;
+  padding: 7rem 1.5rem max(13rem, 28vh);
+  --accent: var(--gold); --on-accent: var(--granite);
+  color: var(--bone);
+  text-shadow: 0 1px 14px rgb(8 10 14 / .6);
+}
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
+.hero .error-code { font-size: clamp(4rem, 11vw, 7rem); }
+.error-code img { display: inline-block; width: 1cap; height: 1cap; vertical-align: baseline; margin-inline: .04em; }
+.hero .claim {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+  color: var(--accent); margin-top: .9rem;
+}
+.hero .invariant {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem); margin-top: .6rem;
+}
+.hero .triad { margin-top: 1rem; }
+.hero .actions, .actions { margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block; padding: .7rem 1.6rem; border-radius: 10px;
+  background: var(--accent); color: var(--on-accent); font-weight: 600;
+}
+.btn:hover { text-decoration: none; filter: brightness(1.06); }
+.btn.ghost { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+
+/* ---- the three stones, under Haugr ---- */
+#haugr { text-align: center; }
+h2 .say, h3 .say { font-family: var(--font-body); font-weight: 400; font-size: .55em; color: var(--muted); letter-spacing: .03em; margin-left: .4rem; }
+.stones { display: grid; gap: 2.5rem; margin-top: 3rem; text-align: left; }
+@media (min-width: 60rem) {
+  #haugr { max-width: 66rem; }
+  .stones { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+}
+.stones .mock { display: block; width: 100%; max-width: 15rem; height: auto; margin: 0 0 1.25rem; color: var(--muted); }
+.stones h3 { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: .5rem; }
+.stones .def { font-family: var(--font-display); font-weight: 500; font-size: 1.1rem; }
+.stones ul { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.stones li { padding-left: 1.4rem; position: relative; color: var(--muted); }
+.stones li::before {
+  content: ""; position: absolute; left: 0; top: .68em;
+  width: .55rem; height: .55rem; border-radius: 2px;
+  background: var(--accent);
+}
+
+/* ---- about ---- */
+#about { text-align: center; }
+#about .lead { font-family: var(--font-display); font-weight: 500; font-size: 1.35rem; line-height: 1.5; }
+.facts { display: grid; gap: 1.75rem; margin: 2.5rem 0; text-align: left; }
+@media (min-width: 40rem) { .facts { grid-template-columns: repeat(3, 1fr); } }
+.facts h3 { font-family: var(--font-display); font-size: 1.1rem; color: var(--accent); margin-bottom: .3rem; }
+.facts p { color: var(--muted); font-size: .98rem; }
+#about .fine { max-width: 34rem; margin: 0 auto 1.5rem; }
+#about .name { color: var(--muted); font-size: 1rem; max-width: 34rem; margin: 0 auto; }
+#download { text-align: center; }
+.badges { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; gap: 1.75rem; justify-content: center; flex-wrap: wrap; }
+.badges a { display: inline-flex; align-items: center; gap: .55rem; color: var(--muted); font-size: .95rem; }
+.badges a:hover { text-decoration: none; filter: brightness(1.15); }
+.badges svg { width: 1.75rem; height: 1.75rem; color: var(--accent); }
+/* all four icons in plain white; the three brand logos stay unmodified, as their rules ask */
+.badges a.logo svg { color: #fff; }
+
+/* ---- footer ---- */
+footer {
+  position: relative;
+  padding: 2.5rem 1.5rem 3.5rem; text-align: center; color: var(--muted);
+}
+footer nav { display: flex; gap: .8rem; justify-content: center; margin-bottom: 1rem; }
+footer .fine { margin-top: .4rem; }
